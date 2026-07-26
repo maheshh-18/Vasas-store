@@ -1,0 +1,10 @@
+node_modules/
+.env
+server/.env
+client/.env
+dist/
+build/
+*.log
+T Shirt POD/
+.aider.chat.history.md
+.aider.input.history

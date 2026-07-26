@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@layer base {
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap');
+
+  :root {
+    --background: #0A0A0A;
+    --primary-gold: #C9A84C;
+    --accent-saffron: #E8572A;
+    --text-light: #F5F5F5;
+    --card-bg: #141414;
+    --header-offset: 5.5rem;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--text-light);
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Bebas Neue', cursive;
+    letter-spacing: 0.05em;
+  }
+}
+
+@theme {
+  --color-background: #0A0A0A;
+  --color-primary-gold: #C9A84C;
+  --color-accent-saffron: #E8572A;
+  --color-text-light: #F5F5F5;
+  --color-card-bg: #141414;
+  
+  --font-bebas: "Bebas Neue", cursive;
+  --font-inter: "Inter", sans-serif;
+}
+
+/* —— Vāsas home / nav motion —— */
+@keyframes vasas-hero-gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes vasas-shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes vasas-marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes vasas-float-particle {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.15; }
+  33% { transform: translate(12px, -20px) scale(1.1); opacity: 0.35; }
+  66% { transform: translate(-8px, 8px) scale(0.95); opacity: 0.2; }
+}
+
+@keyframes vasas-bounce-arrow {
+  0%, 100% { transform: translateY(0); opacity: 0.6; }
+  50% { transform: translateY(8px); opacity: 1; }
+}
+
+.vasas-hero-gradient {
+  background: linear-gradient(
+    125deg,
+    #0A0A0A 0%,
+    #1a0a2e 25%,
+    #2d1a00 50%,
+    #1a0a2e 75%,
+    #0A0A0A 100%
+  );
+  background-size: 400% 400%;
+  animation: vasas-hero-gradient-shift 8s ease infinite;
+}
+
+.vasas-shimmer-text {
+  background: linear-gradient(
+    90deg,
+    #C9A84C 0%,
+    #f0dc9a 25%,
+    #C9A84C 50%,
+    #8a7030 75%,
+    #C9A84C 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: vasas-shimmer 3.5s linear infinite;
+}
+
+.vasas-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: vasas-marquee 40s linear infinite;
+}
+
+.vasas-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+.vasas-announcement-track {
+  display: flex;
+  width: max-content;
+  animation: vasas-marquee 36s linear infinite;
+}
+
+.vasas-particle {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201, 168, 76, 0.35) 0%, transparent 70%);
+  animation: vasas-float-particle 12s ease-in-out infinite;
+}
+
+.vasas-arrow-bounce {
+  animation: vasas-bounce-arrow 2s ease-in-out infinite;
+}
