@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate, Link } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { CartProvider } from './context/CartContext';
 import Navbar from './components/Navbar';
 import OpeningAnimation from './components/OpeningAnimation';
-import { MessageCircle } from 'lucide-react';
+import { MessageCircle, Flame } from 'lucide-react';
 
 // Real Components
 import HomePage from './pages/HomePage';
@@ -14,6 +14,10 @@ import CheckoutPage from './pages/CheckoutPage';
 import OrderConfirmationPage from './pages/OrderConfirmationPage';
 import OrderTrackingPage from './pages/OrderTrackingPage';
 import AboutPage from './pages/AboutPage';
+import PrivacyPage from './pages/PrivacyPage';
+import TermsPage from './pages/TermsPage';
+import ShippingPage from './pages/ShippingPage';
+import ReturnsPage from './pages/ReturnsPage';
 import LoginPage from './pages/LoginPage';
 import ProfilePage from './pages/ProfilePage';
 import AdminPage from './pages/AdminPage';
@@ -51,6 +55,10 @@ function App() {
                 <Route path="/product/:id" element={<ProductPage />} />
                 <Route path="/cart" element={<CartPage />} />
                 <Route path="/about" element={<AboutPage />} />
+                <Route path="/privacy-policy" element={<PrivacyPage />} />
+                <Route path="/terms-conditions" element={<TermsPage />} />
+                <Route path="/shipping-policy" element={<ShippingPage />} />
+                <Route path="/returns-refunds" element={<ReturnsPage />} />
                 <Route path="/login" element={<LoginPage />} />
                 
                 {/* Protected Routes */}
@@ -63,6 +71,40 @@ function App() {
                 <Route path="/admin" element={<ProtectedRoute adminOnly={true}><AdminPage /></ProtectedRoute>} />
               </Routes>
             </main>
+
+            {/* Floating WhatsApp Button */}
+            </main>
+
+            {/* Footer */}
+            <footer className="bg-background border-t border-[#222] py-12 px-4 mt-20">
+                <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center text-center md:text-left gap-8">
+                    <div className="flex flex-col items-center md:items-start">
+                        <Flame className="text-primary-gold mb-2" size={32} fill="currentColor" />
+                        <span className="text-3xl font-bebas text-text-light tracking-wide uppercase">Vāsas</span>
+                        <p className="text-text-light/50 font-inter text-sm mt-2 max-w-xs">Where Style Meets Soul: Fusing timeless wisdom with modern street culture.</p>
+                    </div>
+                    <div className="flex flex-col gap-4">
+                        <h4 className="text-xl font-bebas text-primary-gold tracking-wide uppercase">Quick Links</h4>
+                        <ul className="space-y-2 text-text-light/70 text-lg font-inter">
+                            <li><Link to="/about" className="hover:text-primary-gold transition-colors">About Us</Link></li>
+                            <li><Link to="/shipping-policy" className="hover:text-primary-gold transition-colors">Shipping Policy</Link></li>
+                            <li><Link to="/returns-refunds" className="hover:text-primary-gold transition-colors">Returns & Refunds</Link></li>
+                            <li><Link to="/privacy-policy" className="hover:text-primary-gold transition-colors">Privacy Policy</Link></li>
+                            <li><Link to="/terms-conditions" className="hover:text-primary-gold transition-colors">Terms & Conditions</Link></li>
+                        </ul>
+                    </div>
+                    <div className="flex flex-col gap-4">
+                        <h4 className="text-xl font-bebas text-primary-gold tracking-wide uppercase">Contact</h4>
+                        <ul className="space-y-2 text-text-light/70 text-lg font-inter">
+                            <li>Email: <a href="mailto:support@vasas.com" className="hover:text-primary-gold transition-colors">support@vasas.com</a></li>
+                            <li>WhatsApp: <a href="https://wa.me/919999999999" target="_blank" rel="noopener noreferrer" className="hover:text-primary-gold transition-colors">+91 9999999999</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div className="text-center text-text-light/40 text-sm mt-12 pt-8 border-t border-[#222]/50">
+                    &copy; {new Date().getFullYear()} Vāsas. All rights reserved.
+                </div>
+            </footer>
 
             {/* Floating WhatsApp Button */}
             <a 
