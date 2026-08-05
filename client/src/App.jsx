@@ -72,9 +72,6 @@ function App() {
               </Routes>
             </main>
 
-            {/* Floating WhatsApp Button */}
-            </main>
-
             {/* Footer */}
             <footer className="bg-background border-t border-[#222] py-12 px-4 mt-20">
                 <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center text-center md:text-left gap-8">
