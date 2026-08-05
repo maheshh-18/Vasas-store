@@ -1,5 +1,5 @@
 import React from 'react';
-import { Gavel, Copyright, Handshake } from 'lucide-react';
+import { Gavel, Copyright, Handshake, ShieldCheck } from 'lucide-react';
 
 const TermsPage = () => {
     return (
