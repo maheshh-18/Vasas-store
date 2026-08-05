@@ -4,6 +4,7 @@ import { AuthProvider, useAuth } from './context/AuthContext';
 import { CartProvider } from './context/CartContext';
 import Navbar from './components/Navbar';
 import OpeningAnimation from './components/OpeningAnimation';
+import ScrollToTop from './components/ScrollToTop'; // Import the new component
 import { MessageCircle, Flame } from 'lucide-react';
 
 // Real Components
@@ -46,6 +47,7 @@ function App() {
     <AuthProvider>
       <CartProvider>
         <Router>
+          <ScrollToTop /> {/* Use the new component */}
           <div className="min-h-screen bg-background text-text-light font-inter">
             {!isAnimated && <OpeningAnimation onComplete={() => setIsAnimated(true)} />}
             <Navbar />
