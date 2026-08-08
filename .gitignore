@@ -8,3 +8,4 @@ build/
 T Shirt POD/
 .aider.chat.history.md
 .aider.input.history
+.aider*

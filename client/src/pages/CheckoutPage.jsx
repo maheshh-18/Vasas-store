@@ -47,7 +47,7 @@ const CheckoutPage = () => {
         if (!formData.phone || !formData.address || !formData.pincode) {
             return alert('Please fill all shipping details');
         }
-
+        let paymentFailed = false;
         const scriptLoaded = await loadRazorpayScript();
         if (!scriptLoaded) {
             return alert('Razorpay SDK failed to load. Are you online?');
@@ -97,10 +97,23 @@ const CheckoutPage = () => {
                     email: formData.email,
                     contact: formData.phone
                 },
-                theme: { color: "#C9A84C" }
+                theme: { color: "#C9A84C" },
+                modal: {
+    ondismiss: () => {
+         if (!paymentFailed) {
+        alert('Payment was cancelled. Your cart is still saved — you can try again anytime.');
+     }
+   }
+}
             };
 
             const rzp = new window.Razorpay(options);
+
+            rzp.on('payment.failed', (response) => {
+                paymentFailed = true;
+    console.error('Payment failed:', response.error);
+    alert(`Payment failed: ${response.error.description || 'Please try again or use a different payment method.'}`);
+});
             rzp.open();
 
         } catch (error) {

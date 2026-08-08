@@ -67,15 +67,16 @@ router.post("/verify-and-fulfill", protect, orderLimiter, async (req, res) => {
         for (const item of products) {
             const product = await Product.findById(item.productId);
             if (!product) continue;
+            const effectivePrice = product.discountedPrice > 0 ? product.discountedPrice : product.price;
 
             orderProducts.push({
                 product: product._id,
                 size: item.size,
                 quantity: item.quantity,
-                price: product.price
+                price: effectivePrice
             });
 
-            totalAmount += product.price * item.quantity;
+           totalAmount += effectivePrice * item.quantity;
 
             const colorway = Array.isArray(product.colorways) ? product.colorways[item.selectedColorIndex || 0] : null;
             const selectedVariantId =
@@ -148,7 +149,7 @@ router.post("/verify-and-fulfill", protect, orderLimiter, async (req, res) => {
                 search_from_my_products: 0,
                 quantity: item.quantity,
                 print_type_id: 1, 
-                price: product.price.toString(),
+                price: effectivePrice.toString(),
                 sku: selectedVariantId,
                 designs: designsForThisProduct
             });
