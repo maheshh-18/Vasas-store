@@ -2,6 +2,13 @@
 
 A full-stack print-on-demand clothing store built with the MERN stack. Customers browse products, place orders and pay online; orders are sent for printing and shipping through the Qikink API.
 
+## Live Demo
+
+- **Store:** https://vasas-store.vercel.app/
+- **Backend API:** https://vasas-store.onrender.com
+
+Frontend deployed on Vercel, backend deployed on Render.
+
 ## Features
 
 - **Print-on-demand fulfilment** — Qikink API integration for printing and shipping orders
